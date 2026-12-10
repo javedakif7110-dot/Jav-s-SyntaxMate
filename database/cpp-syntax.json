@@ -1,0 +1,894 @@
+{
+  "version": "1.0.0",
+  "language": "cpp",
+  "categories": [
+    {
+      "id": "stl_containers",
+      "label": "STL Containers",
+      "shortLabel": "STL",
+      "description": "Sequence and container adapters in the C++ Standard Template Library"
+    },
+    {
+      "id": "associative_containers",
+      "label": "Associative Containers",
+      "shortLabel": "ASSOC",
+      "description": "Ordered and hash-based maps and sets"
+    },
+    {
+      "id": "stl_algorithms",
+      "label": "STL Algorithms",
+      "shortLabel": "ALGO",
+      "description": "Standard algorithms from <algorithm> and <numeric>"
+    },
+    {
+      "id": "cpp_structures",
+      "label": "C++ Structures",
+      "shortLabel": "C++",
+      "description": "Control flow, functions, lambdas, OOP, pointers, and iterators"
+    },
+    {
+      "id": "dsa_operations",
+      "label": "DSA Templates",
+      "shortLabel": "DSA",
+      "description": "Ready-to-use competitive programming and interview patterns"
+    }
+  ],
+  "entries": [
+    {
+      "id": "stl-vector",
+      "trigger": "vector",
+      "aliases": ["vec", "vect", "v"],
+      "category": "stl_containers",
+      "title": "vector",
+      "description": "Dynamic contiguous array container with automatic resizing.",
+      "example": "vector<int> nums = {1, 2, 3}; nums.push_back(4);",
+      "variations": [
+        { "code": "vector<int> name;", "label": "Integer vector", "selectToken": "name" },
+        { "code": "vector<char> name;", "label": "Character vector", "selectToken": "name" },
+        { "code": "vector<string> name;", "label": "String vector", "selectToken": "name" },
+        { "code": "vector<long long> name;", "label": "64-bit integer vector", "selectToken": "name" },
+        { "code": "vector<double> name;", "label": "Double vector", "selectToken": "name" },
+        { "code": "vector<bool> name;", "label": "Boolean vector", "selectToken": "name" },
+        { "code": "vector<pair<int,int>> name;", "label": "Vector of int pairs", "selectToken": "name" },
+        { "code": "vector<vector<int>> name;", "label": "2D integer vector", "selectToken": "name" },
+        { "code": "vector<int> name(n, 0);", "label": "Sized vector initialized to 0", "selectToken": "name" },
+        { "code": "vector<vector<int>> dp(n, vector<int>(m, 0));", "label": "2D n x m matrix", "selectToken": "dp" },
+        { "code": "v.push_back(x);", "label": "Append element to end", "selectToken": "x" },
+        { "code": "v.emplace_back(x);", "label": "Construct element in-place at end", "selectToken": "x" },
+        { "code": "v.pop_back();", "label": "Remove last element" },
+        { "code": "v.size();", "label": "Get element count" },
+        { "code": "v.empty();", "label": "Check if vector is empty" },
+        { "code": "v.resize(n, val);", "label": "Resize vector with default value", "selectToken": "n" }
+      ]
+    },
+    {
+      "id": "stl-array",
+      "trigger": "array",
+      "aliases": ["arr"],
+      "category": "stl_containers",
+      "title": "array",
+      "description": "Fixed-size compile-time contiguous array wrapper (<array>).",
+      "example": "array<int, 26> freq{}; freq.fill(0);",
+      "variations": [
+        { "code": "array<int, N> arr{};", "label": "Zero-initialized int array", "selectToken": "N" },
+        { "code": "array<long long, N> arr{};", "label": "Zero-initialized long long array", "selectToken": "N" },
+        { "code": "array<char, N> arr;", "label": "Fixed-size char array", "selectToken": "N" },
+        { "code": "arr.fill(val);", "label": "Fill all elements with val", "selectToken": "val" },
+        { "code": "arr.size();", "label": "Return fixed array size" }
+      ]
+    },
+    {
+      "id": "stl-string",
+      "trigger": "string",
+      "aliases": ["str", "substr", "stoi", "tostring"],
+      "category": "stl_containers",
+      "title": "string",
+      "description": "Mutable sequence of characters with rich search and conversion helpers.",
+      "example": "string s = \"abc\"; s.push_back('d');",
+      "variations": [
+        { "code": "string s;", "label": "Empty string", "selectToken": "s" },
+        { "code": "string s(n, ' ');", "label": "String of n repeated chars", "selectToken": "n" },
+        { "code": "s.substr(pos, len);", "label": "Extract substring", "selectToken": "pos" },
+        { "code": "s.find(sub);", "label": "Find substring index (or npos)", "selectToken": "sub" },
+        { "code": "s.push_back(ch);", "label": "Append character", "selectToken": "ch" },
+        { "code": "s.pop_back();", "label": "Remove last character" },
+        { "code": "s.length();", "label": "Get string length" },
+        { "code": "to_string(num);", "label": "Convert number to string", "selectToken": "num" },
+        { "code": "stoi(s);", "label": "Convert string to int", "selectToken": "s" },
+        { "code": "stoll(s);", "label": "Convert string to long long", "selectToken": "s" }
+      ]
+    },
+    {
+      "id": "stl-pair",
+      "trigger": "pair",
+      "aliases": ["pr", "makepair", "pii"],
+      "category": "stl_containers",
+      "title": "pair",
+      "description": "Holds two heterogeneous values accessed via .first and .second.",
+      "example": "pair<int, int> p = {1, 2};",
+      "variations": [
+        { "code": "pair<int, int> p;", "label": "Pair of integers", "selectToken": "p" },
+        { "code": "pair<long long, long long> p;", "label": "Pair of long longs", "selectToken": "p" },
+        { "code": "pair<int, string> p;", "label": "Pair of int and string", "selectToken": "p" },
+        { "code": "pair<string, int> p;", "label": "Pair of string and int", "selectToken": "p" },
+        { "code": "make_pair(a, b);", "label": "Construct pair from values", "selectToken": "a" }
+      ]
+    },
+    {
+      "id": "stl-tuple",
+      "trigger": "tuple",
+      "aliases": ["tup", "maketuple", "tie"],
+      "category": "stl_containers",
+      "title": "tuple",
+      "description": "Fixed-size collection of heterogeneous values (<tuple>).",
+      "example": "auto [a, b, c] = make_tuple(1, 2, 3);",
+      "variations": [
+        { "code": "tuple<int, int, int> t;", "label": "3-element int tuple", "selectToken": "t" },
+        { "code": "make_tuple(a, b, c);", "label": "Create tuple", "selectToken": "a" },
+        { "code": "auto [a, b, c] = t;", "label": "Structured binding unpack", "selectToken": "t" },
+        { "code": "get<0>(t);", "label": "Access element at index 0", "selectToken": "t" }
+      ]
+    },
+    {
+      "id": "stl-stack",
+      "trigger": "stack",
+      "aliases": ["stk", "st"],
+      "category": "stl_containers",
+      "title": "stack",
+      "description": "LIFO container adapter for last-in, first-out operations.",
+      "example": "stack<int> st; st.push(10); int top = st.top();",
+      "variations": [
+        { "code": "stack<int> st;", "label": "Integer stack", "selectToken": "st" },
+        { "code": "stack<char> st;", "label": "Character stack", "selectToken": "st" },
+        { "code": "stack<string> st;", "label": "String stack", "selectToken": "st" },
+        { "code": "stack<pair<int,int>> st;", "label": "Pair stack", "selectToken": "st" },
+        { "code": "st.push(x);", "label": "Push element onto stack", "selectToken": "x" },
+        { "code": "st.pop();", "label": "Remove top element" },
+        { "code": "st.top();", "label": "Access top element" },
+        { "code": "st.empty();", "label": "Check if stack is empty" },
+        { "code": "st.size();", "label": "Number of elements in stack" }
+      ]
+    },
+    {
+      "id": "stl-queue",
+      "trigger": "queue",
+      "aliases": ["que", "q"],
+      "category": "stl_containers",
+      "title": "queue",
+      "description": "FIFO container adapter for first-in, first-out operations (BFS).",
+      "example": "queue<int> q; q.push(start); int cur = q.front();",
+      "variations": [
+        { "code": "queue<int> q;", "label": "Integer queue", "selectToken": "q" },
+        { "code": "queue<char> q;", "label": "Character queue", "selectToken": "q" },
+        { "code": "queue<string> q;", "label": "String queue", "selectToken": "q" },
+        { "code": "queue<pair<int,int>> q;", "label": "Pair queue (grid BFS)", "selectToken": "q" },
+        { "code": "q.push(x);", "label": "Enqueue element at back", "selectToken": "x" },
+        { "code": "q.pop();", "label": "Remove front element" },
+        { "code": "q.front();", "label": "Access front element" },
+        { "code": "q.back();", "label": "Access back element" },
+        { "code": "q.empty();", "label": "Check if queue is empty" },
+        { "code": "q.size();", "label": "Number of elements in queue" }
+      ]
+    },
+    {
+      "id": "stl-deque",
+      "trigger": "deque",
+      "aliases": ["dq", "deq"],
+      "category": "stl_containers",
+      "title": "deque",
+      "description": "Double-ended queue supporting O(1) push/pop at both ends.",
+      "example": "deque<int> dq; dq.push_back(1); dq.push_front(0);",
+      "variations": [
+        { "code": "deque<int> dq;", "label": "Integer deque", "selectToken": "dq" },
+        { "code": "deque<pair<int,int>> dq;", "label": "Pair deque (0-1 BFS)", "selectToken": "dq" },
+        { "code": "dq.push_back(x);", "label": "Insert at back", "selectToken": "x" },
+        { "code": "dq.push_front(x);", "label": "Insert at front", "selectToken": "x" },
+        { "code": "dq.pop_back();", "label": "Remove from back" },
+        { "code": "dq.pop_front();", "label": "Remove from front" },
+        { "code": "dq.front();", "label": "Access front element" },
+        { "code": "dq.back();", "label": "Access back element" }
+      ]
+    },
+    {
+      "id": "stl-priority-queue",
+      "trigger": "priority_queue",
+      "aliases": ["pq", "heap", "minheap", "maxheap", "priority"],
+      "category": "stl_containers",
+      "title": "priority_queue",
+      "description": "Binary heap providing O(log n) push/pop and O(1) top element access.",
+      "example": "priority_queue<int, vector<int>, greater<int>> minHeap;",
+      "variations": [
+        { "code": "priority_queue<int> pq;", "label": "Max-heap of ints", "selectToken": "pq" },
+        { "code": "priority_queue<int, vector<int>, greater<int>> pq;", "label": "Min-heap of ints", "selectToken": "pq" },
+        { "code": "priority_queue<pair<int,int>> pq;", "label": "Max-heap of pairs", "selectToken": "pq" },
+        { "code": "priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;", "label": "Min-heap of pairs (Dijkstra)", "selectToken": "pq" },
+        { "code": "pq.push(x);", "label": "Push element into heap", "selectToken": "x" },
+        { "code": "pq.pop();", "label": "Remove top element" },
+        { "code": "pq.top();", "label": "Access largest/smallest element" },
+        { "code": "pq.empty();", "label": "Check if heap is empty" },
+        { "code": "pq.size();", "label": "Number of elements in heap" }
+      ]
+    },
+    {
+      "id": "stl-list",
+      "trigger": "list",
+      "aliases": ["dll", "lst"],
+      "category": "stl_containers",
+      "title": "list",
+      "description": "Doubly linked list with O(1) insertion/deletion given an iterator.",
+      "example": "list<int> lst = {1, 2, 3}; lst.push_front(0);",
+      "variations": [
+        { "code": "list<int> lst;", "label": "Doubly linked list of ints", "selectToken": "lst" },
+        { "code": "list<pair<int,int>> lst;", "label": "Doubly linked list of pairs (LRU)", "selectToken": "lst" },
+        { "code": "lst.push_back(x);", "label": "Insert at tail", "selectToken": "x" },
+        { "code": "lst.push_front(x);", "label": "Insert at head", "selectToken": "x" },
+        { "code": "lst.erase(it);", "label": "Erase element at iterator", "selectToken": "it" },
+        { "code": "lst.splice(pos, other, it);", "label": "Move node in O(1)", "selectToken": "pos" }
+      ]
+    },
+    {
+      "id": "stl-forward-list",
+      "trigger": "forward_list",
+      "aliases": ["flist", "sll"],
+      "category": "stl_containers",
+      "title": "forward_list",
+      "description": "Memory-efficient singly linked list (<forward_list>).",
+      "example": "forward_list<int> fl = {1, 2, 3}; fl.push_front(0);",
+      "variations": [
+        { "code": "forward_list<int> fl;", "label": "Singly linked list of ints", "selectToken": "fl" },
+        { "code": "fl.push_front(x);", "label": "Insert at front", "selectToken": "x" },
+        { "code": "fl.pop_front();", "label": "Remove front element" },
+        { "code": "fl.insert_after(pos, val);", "label": "Insert after iterator", "selectToken": "pos" }
+      ]
+    },
+    {
+      "id": "assoc-map",
+      "trigger": "map",
+      "aliases": ["mp", "dict"],
+      "category": "associative_containers",
+      "title": "map",
+      "description": "Ordered key-value associative container (red-black tree) and hash map variants.",
+      "example": "map<string, int> mp; mp[\"apple\"]++;",
+      "variations": [
+        { "code": "map<int,int> mp;", "label": "Ordered int-to-int map", "selectToken": "mp" },
+        { "code": "map<string,int> mp;", "label": "Ordered string-to-int map", "selectToken": "mp" },
+        { "code": "map<int,string> mp;", "label": "Ordered int-to-string map", "selectToken": "mp" },
+        { "code": "map<char,int> mp;", "label": "Ordered char-to-int map", "selectToken": "mp" },
+        { "code": "map<int,vector<int>> mp;", "label": "Map from int to vector", "selectToken": "mp" },
+        { "code": "unordered_map<int,int> mp;", "label": "Hash map int-to-int", "selectToken": "mp" },
+        { "code": "unordered_map<string,int> mp;", "label": "Hash map string-to-int", "selectToken": "mp" },
+        { "code": "mp[key];", "label": "Access or insert key", "selectToken": "key" },
+        { "code": "mp.find(key);", "label": "Find iterator for key", "selectToken": "key" },
+        { "code": "mp.count(key);", "label": "Check key presence (0 or 1)", "selectToken": "key" },
+        { "code": "mp.erase(key);", "label": "Remove entry by key", "selectToken": "key" },
+        { "code": "mp.size();", "label": "Number of key-value pairs" },
+        { "code": "mp.empty();", "label": "Check if map is empty" }
+      ]
+    },
+    {
+      "id": "assoc-unordered-map",
+      "trigger": "unordered_map",
+      "aliases": ["umap", "hashmap", "ump"],
+      "category": "associative_containers",
+      "title": "unordered_map",
+      "description": "Average O(1) hash table mapping unique keys to values.",
+      "example": "unordered_map<int, int> seen; if (seen.count(target)) ...",
+      "variations": [
+        { "code": "unordered_map<int,int> mp;", "label": "Hash map of int -> int", "selectToken": "mp" },
+        { "code": "unordered_map<string,int> mp;", "label": "Hash map of string -> int", "selectToken": "mp" },
+        { "code": "unordered_map<char,int> mp;", "label": "Hash map of char -> int", "selectToken": "mp" },
+        { "code": "unordered_map<long long,int> mp;", "label": "Hash map of long long -> int", "selectToken": "mp" },
+        { "code": "unordered_map<int,vector<int>> mp;", "label": "Hash map of int -> vector", "selectToken": "mp" },
+        { "code": "mp.find(key) != mp.end()", "label": "Check if key exists safely", "selectToken": "key" },
+        { "code": "mp.reserve(n);", "label": "Preallocate buckets to avoid rehashing", "selectToken": "n" }
+      ]
+    },
+    {
+      "id": "assoc-multimap",
+      "trigger": "multimap",
+      "aliases": ["mmap"],
+      "category": "associative_containers",
+      "title": "multimap",
+      "description": "Ordered associative container allowing duplicate keys.",
+      "example": "multimap<int, string> mmp; mmp.insert({1, \"a\"});",
+      "variations": [
+        { "code": "multimap<int, int> mmp;", "label": "Ordered multimap of ints", "selectToken": "mmp" },
+        { "code": "mmp.insert({key, val});", "label": "Insert key-value pair", "selectToken": "key" },
+        { "code": "auto range = mmp.equal_range(key);", "label": "Range of matching keys", "selectToken": "key" }
+      ]
+    },
+    {
+      "id": "assoc-set",
+      "trigger": "set",
+      "aliases": ["stset", "orderedset"],
+      "category": "associative_containers",
+      "title": "set",
+      "description": "Ordered unique-element container and hash/multi-set variants.",
+      "example": "set<int> st; st.insert(5); if (st.count(5)) ...",
+      "variations": [
+        { "code": "set<int> st;", "label": "Ordered set of ints", "selectToken": "st" },
+        { "code": "set<string> st;", "label": "Ordered set of strings", "selectToken": "st" },
+        { "code": "set<char> st;", "label": "Ordered set of chars", "selectToken": "st" },
+        { "code": "unordered_set<int> st;", "label": "Hash set of ints", "selectToken": "st" },
+        { "code": "multiset<int> ms;", "label": "Ordered multiset (allows duplicates)", "selectToken": "ms" },
+        { "code": "st.insert(x);", "label": "Insert element into set", "selectToken": "x" },
+        { "code": "st.erase(x);", "label": "Remove element from set", "selectToken": "x" },
+        { "code": "st.find(x);", "label": "Find iterator to element", "selectToken": "x" },
+        { "code": "st.count(x);", "label": "Check element presence", "selectToken": "x" },
+        { "code": "st.size();", "label": "Get number of elements" },
+        { "code": "st.empty();", "label": "Check if set is empty" }
+      ]
+    },
+    {
+      "id": "assoc-unordered-set",
+      "trigger": "unordered_set",
+      "aliases": ["uset", "hashset"],
+      "category": "associative_containers",
+      "title": "unordered_set",
+      "description": "Average O(1) hash set storing unique elements.",
+      "example": "unordered_set<int> vis; vis.insert(node);",
+      "variations": [
+        { "code": "unordered_set<int> st;", "label": "Hash set of ints", "selectToken": "st" },
+        { "code": "unordered_set<string> st;", "label": "Hash set of strings", "selectToken": "st" },
+        { "code": "unordered_set<long long> st;", "label": "Hash set of long longs", "selectToken": "st" },
+        { "code": "st.insert(x);", "label": "Insert element", "selectToken": "x" },
+        { "code": "st.count(x);", "label": "Check membership in O(1)", "selectToken": "x" }
+      ]
+    },
+    {
+      "id": "assoc-multiset",
+      "trigger": "multiset",
+      "aliases": ["mset", "ms"],
+      "category": "associative_containers",
+      "title": "multiset",
+      "description": "Ordered set that keeps duplicate elements sorted in O(log n).",
+      "example": "multiset<int> ms; ms.erase(ms.find(x));",
+      "variations": [
+        { "code": "multiset<int> ms;", "label": "Ascending multiset", "selectToken": "ms" },
+        { "code": "multiset<int, greater<int>> ms;", "label": "Descending multiset", "selectToken": "ms" },
+        { "code": "ms.erase(ms.find(x));", "label": "Erase single occurrence of x", "selectToken": "x" },
+        { "code": "ms.lower_bound(x);", "label": "First element >= x", "selectToken": "x" }
+      ]
+    },
+    {
+      "id": "algo-sort",
+      "trigger": "sort",
+      "aliases": ["srt", "rsort"],
+      "category": "stl_algorithms",
+      "title": "sort()",
+      "description": "Sorts elements in a range in O(n log n) time.",
+      "example": "sort(nums.begin(), nums.end());",
+      "variations": [
+        { "code": "sort(v.begin(), v.end());", "label": "Sort ascending", "selectToken": "v" },
+        { "code": "sort(v.rbegin(), v.rend());", "label": "Sort descending", "selectToken": "v" },
+        { "code": "sort(v.begin(), v.end(), greater<int>());", "label": "Sort descending with greater<>", "selectToken": "v" },
+        { "code": "sort(v.begin(), v.end(), [](const auto& a, const auto& b) {\n    return a < b;\n});", "label": "Sort with custom lambda", "selectToken": "v" },
+        { "code": "stable_sort(v.begin(), v.end());", "label": "Stable O(n log n) sort", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-reverse",
+      "trigger": "reverse",
+      "aliases": ["rev"],
+      "category": "stl_algorithms",
+      "title": "reverse()",
+      "description": "Reverses the order of elements in [first, last) in-place.",
+      "example": "reverse(s.begin(), s.end());",
+      "variations": [
+        { "code": "reverse(v.begin(), v.end());", "label": "Reverse entire vector", "selectToken": "v" },
+        { "code": "reverse(s.begin(), s.end());", "label": "Reverse string", "selectToken": "s" },
+        { "code": "reverse(v.begin() + l, v.begin() + r + 1);", "label": "Reverse subarray [l, r]", "selectToken": "l" }
+      ]
+    },
+    {
+      "id": "algo-min",
+      "trigger": "min",
+      "aliases": ["mini"],
+      "category": "stl_algorithms",
+      "title": "min()",
+      "description": "Returns the smallest of two or more values.",
+      "example": "ans = min(ans, cur);",
+      "variations": [
+        { "code": "min(a, b);", "label": "Minimum of two values", "selectToken": "a" },
+        { "code": "min({a, b, c});", "label": "Minimum of initializer list", "selectToken": "a" },
+        { "code": "ans = min(ans, cur);", "label": "Update running minimum", "selectToken": "cur" }
+      ]
+    },
+    {
+      "id": "algo-max",
+      "trigger": "max",
+      "aliases": ["maxi"],
+      "category": "stl_algorithms",
+      "title": "max()",
+      "description": "Returns the largest of two or more values.",
+      "example": "ans = max(ans, cur);",
+      "variations": [
+        { "code": "max(a, b);", "label": "Maximum of two values", "selectToken": "a" },
+        { "code": "max({a, b, c});", "label": "Maximum of initializer list", "selectToken": "a" },
+        { "code": "ans = max(ans, cur);", "label": "Update running maximum", "selectToken": "cur" }
+      ]
+    },
+    {
+      "id": "algo-min-element",
+      "trigger": "min_element",
+      "aliases": ["minelem", "minel"],
+      "category": "stl_algorithms",
+      "title": "min_element()",
+      "description": "Finds iterator to the smallest element in a range.",
+      "example": "int mn = *min_element(v.begin(), v.end());",
+      "variations": [
+        { "code": "*min_element(v.begin(), v.end())", "label": "Minimum value in vector", "selectToken": "v" },
+        { "code": "min_element(v.begin(), v.end()) - v.begin()", "label": "Index of minimum element", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-max-element",
+      "trigger": "max_element",
+      "aliases": ["maxelem", "maxel"],
+      "category": "stl_algorithms",
+      "title": "max_element()",
+      "description": "Finds iterator to the largest element in a range.",
+      "example": "int mx = *max_element(v.begin(), v.end());",
+      "variations": [
+        { "code": "*max_element(v.begin(), v.end())", "label": "Maximum value in vector", "selectToken": "v" },
+        { "code": "max_element(v.begin(), v.end()) - v.begin()", "label": "Index of maximum element", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-lower-bound",
+      "trigger": "lower_bound",
+      "aliases": ["lb", "lower"],
+      "category": "stl_algorithms",
+      "title": "lower_bound()",
+      "description": "Binary search for the first element >= target in a sorted range.",
+      "example": "int idx = lower_bound(v.begin(), v.end(), x) - v.begin();",
+      "variations": [
+        { "code": "lower_bound(v.begin(), v.end(), target) - v.begin();", "label": "Index of first >= target", "selectToken": "target" },
+        { "code": "auto it = lower_bound(v.begin(), v.end(), target);", "label": "Iterator to first >= target", "selectToken": "target" }
+      ]
+    },
+    {
+      "id": "algo-upper-bound",
+      "trigger": "upper_bound",
+      "aliases": ["ub", "upper"],
+      "category": "stl_algorithms",
+      "title": "upper_bound()",
+      "description": "Binary search for the first element > target in a sorted range.",
+      "example": "int idx = upper_bound(v.begin(), v.end(), x) - v.begin();",
+      "variations": [
+        { "code": "upper_bound(v.begin(), v.end(), target) - v.begin();", "label": "Index of first > target", "selectToken": "target" },
+        { "code": "auto it = upper_bound(v.begin(), v.end(), target);", "label": "Iterator to first > target", "selectToken": "target" }
+      ]
+    },
+    {
+      "id": "algo-binary-search",
+      "trigger": "binary_search",
+      "aliases": ["bins", "bs_stl"],
+      "category": "stl_algorithms",
+      "title": "binary_search()",
+      "description": "Checks whether target exists in a sorted range in O(log n).",
+      "example": "bool found = binary_search(v.begin(), v.end(), target);",
+      "variations": [
+        { "code": "binary_search(v.begin(), v.end(), target);", "label": "Returns true if target exists", "selectToken": "target" },
+        { "code": "if (binary_search(v.begin(), v.end(), target)) {\n    \n}", "label": "Conditional check on sorted range", "selectToken": "target" }
+      ]
+    },
+    {
+      "id": "algo-accumulate",
+      "trigger": "accumulate",
+      "aliases": ["acc", "sum"],
+      "category": "stl_algorithms",
+      "title": "accumulate()",
+      "description": "Computes the sum (or fold) of a range (<numeric>).",
+      "example": "long long total = accumulate(v.begin(), v.end(), 0LL);",
+      "variations": [
+        { "code": "accumulate(v.begin(), v.end(), 0LL);", "label": "Sum elements as long long", "selectToken": "v" },
+        { "code": "accumulate(v.begin(), v.end(), 0);", "label": "Sum elements as int", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-count",
+      "trigger": "count",
+      "aliases": ["cnt"],
+      "category": "stl_algorithms",
+      "title": "count()",
+      "description": "Counts occurrences of a value (or matching predicate) in a range.",
+      "example": "int zeros = count(v.begin(), v.end(), 0);",
+      "variations": [
+        { "code": "count(v.begin(), v.end(), target);", "label": "Count occurrences of target", "selectToken": "target" },
+        { "code": "count_if(v.begin(), v.end(), [](int x) { return x > 0; });", "label": "Count elements matching predicate", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-find",
+      "trigger": "find",
+      "aliases": ["fnd", "findif"],
+      "category": "stl_algorithms",
+      "title": "find()",
+      "description": "Linear search returning iterator to first matching element.",
+      "example": "auto it = find(v.begin(), v.end(), target);",
+      "variations": [
+        { "code": "auto it = find(v.begin(), v.end(), target);", "label": "Find value in range", "selectToken": "target" },
+        { "code": "if (find(v.begin(), v.end(), target) != v.end()) {\n    \n}", "label": "Check if value exists", "selectToken": "target" },
+        { "code": "auto it = find_if(v.begin(), v.end(), [](int x) { return x > 0; });", "label": "Find first element matching condition", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-next-permutation",
+      "trigger": "next_permutation",
+      "aliases": ["nextperm", "perm"],
+      "category": "stl_algorithms",
+      "title": "next_permutation()",
+      "description": "Transforms range into the next lexicographical permutation.",
+      "example": "sort(v.begin(), v.end()); do { ... } while (next_permutation(v.begin(), v.end()));",
+      "variations": [
+        { "code": "next_permutation(v.begin(), v.end());", "label": "Advance to next permutation", "selectToken": "v" },
+        { "code": "sort(v.begin(), v.end());\ndo {\n    \n} while (next_permutation(v.begin(), v.end()));", "label": "Iterate all permutations", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-unique",
+      "trigger": "unique",
+      "aliases": ["uniq", "dedup"],
+      "category": "stl_algorithms",
+      "title": "unique()",
+      "description": "Removes consecutive duplicates; pair with sort() and erase() to deduplicate.",
+      "example": "sort(v.begin(), v.end()); v.erase(unique(v.begin(), v.end()), v.end());",
+      "variations": [
+        { "code": "v.erase(unique(v.begin(), v.end()), v.end());", "label": "Erase consecutive duplicates", "selectToken": "v" },
+        { "code": "sort(v.begin(), v.end());\nv.erase(unique(v.begin(), v.end()), v.end());", "label": "Sort and deduplicate vector", "selectToken": "v" }
+      ]
+    },
+    {
+      "id": "algo-distance",
+      "trigger": "distance",
+      "aliases": ["dist"],
+      "category": "stl_algorithms",
+      "title": "distance()",
+      "description": "Returns the number of hops between two iterators.",
+      "example": "int idx = distance(v.begin(), it);",
+      "variations": [
+        { "code": "distance(v.begin(), it);", "label": "Index from container begin", "selectToken": "it" },
+        { "code": "distance(first, last);", "label": "Steps between two iterators", "selectToken": "first" }
+      ]
+    },
+    {
+      "id": "cpp-for",
+      "trigger": "for",
+      "aliases": ["fori", "forloop", "loop"],
+      "category": "cpp_structures",
+      "title": "for loop",
+      "description": "Index-based and reverse iteration loops.",
+      "example": "for (int i = 0; i < n; i++) { ... }",
+      "variations": [
+        { "code": "for (int i = 0; i < n; i++) {\n    \n}", "label": "Standard forward for loop", "selectToken": "n" },
+        { "code": "for (int i = n - 1; i >= 0; i--) {\n    \n}", "label": "Reverse for loop", "selectToken": "n" },
+        { "code": "for (int i = 0; i < (int)v.size(); i++) {\n    \n}", "label": "Vector size loop", "selectToken": "v" },
+        { "code": "for (int i = 0; i < rows; i++) {\n    for (int j = 0; j < cols; j++) {\n        \n    }\n}", "label": "2D matrix nested loop", "selectToken": "rows" }
+      ]
+    },
+    {
+      "id": "cpp-range-for",
+      "trigger": "rangefor",
+      "aliases": ["foreach", "forr", "autofor"],
+      "category": "cpp_structures",
+      "title": "range-based for",
+      "description": "Clean C++11 iteration over any STL container or initializer list.",
+      "example": "for (const auto& x : nums) { sum += x; }",
+      "variations": [
+        { "code": "for (auto& x : v) {\n    \n}", "label": "Mutable reference loop", "selectToken": "v" },
+        { "code": "for (const auto& x : v) {\n    \n}", "label": "Const reference loop", "selectToken": "v" },
+        { "code": "for (const auto& [k, val] : mp) {\n    \n}", "label": "Structured binding map loop", "selectToken": "mp" }
+      ]
+    },
+    {
+      "id": "cpp-while",
+      "trigger": "while",
+      "aliases": ["whl", "dowhile"],
+      "category": "cpp_structures",
+      "title": "while loop",
+      "description": "Condition-controlled loop for two pointers, BFS, and linked lists.",
+      "example": "while (!q.empty()) { ... }",
+      "variations": [
+        { "code": "while (condition) {\n    \n}", "label": "Standard while loop", "selectToken": "condition" },
+        { "code": "while (l < r) {\n    \n}", "label": "Two-pointer while loop", "selectToken": "l" },
+        { "code": "while (!q.empty()) {\n    auto cur = q.front();\n    q.pop();\n}", "label": "Queue processing loop", "selectToken": "q" }
+      ]
+    },
+    {
+      "id": "cpp-ifelse",
+      "trigger": "ifelse",
+      "aliases": ["if", "elif"],
+      "category": "cpp_structures",
+      "title": "if-else",
+      "description": "Conditional branching statements.",
+      "example": "if (x > 0) { ... } else { ... }",
+      "variations": [
+        { "code": "if (condition) {\n    \n} else {\n    \n}", "label": "If-else block", "selectToken": "condition" },
+        { "code": "if (cond1) {\n    \n} else if (cond2) {\n    \n} else {\n    \n}", "label": "If-else-if ladder", "selectToken": "cond1" }
+      ]
+    },
+    {
+      "id": "cpp-switch",
+      "trigger": "switch",
+      "aliases": ["swch", "case"],
+      "category": "cpp_structures",
+      "title": "switch",
+      "description": "Multi-way branch on integral or enum values.",
+      "example": "switch (op) { case '+': break; default: break; }",
+      "variations": [
+        { "code": "switch (val) {\n    case 1:\n        break;\n    default:\n        break;\n}", "label": "Switch-case block", "selectToken": "val" }
+      ]
+    },
+    {
+      "id": "cpp-function",
+      "trigger": "function",
+      "aliases": ["fn", "func", "void"],
+      "category": "cpp_structures",
+      "title": "function",
+      "description": "Reusable C++ function declarations and helper signatures.",
+      "example": "int solve(vector<int>& nums) { return 0; }",
+      "variations": [
+        { "code": "int solve(vector<int>& nums) {\n    \n    return 0;\n}", "label": "Int function taking vector ref", "selectToken": "solve" },
+        { "code": "void helper(int idx) {\n    \n}", "label": "Void helper function", "selectToken": "helper" },
+        { "code": "bool isValid(int x) {\n    return true;\n}", "label": "Boolean predicate function", "selectToken": "isValid" }
+      ]
+    },
+    {
+      "id": "cpp-lambda",
+      "trigger": "lambda",
+      "aliases": ["lam", "closure"],
+      "category": "cpp_structures",
+      "title": "lambda expression",
+      "description": "Inline anonymous function object capturing surrounding scope.",
+      "example": "auto dfs = [&](auto&& self, int u) -> void { ... };",
+      "variations": [
+        { "code": "auto fn = [&](int x) {\n    return x;\n};", "label": "Lambda capturing by reference", "selectToken": "fn" },
+        { "code": "auto cmp = [](const auto& a, const auto& b) {\n    return a < b;\n};", "label": "Comparator lambda", "selectToken": "cmp" },
+        { "code": "auto dfs = [&](auto&& self, int u) -> void {\n    \n};", "label": "Self-recursive C++14+ lambda", "selectToken": "dfs" }
+      ]
+    },
+    {
+      "id": "cpp-class",
+      "trigger": "class",
+      "aliases": ["cls", "struct"],
+      "category": "cpp_structures",
+      "title": "class / struct",
+      "description": "User-defined type encapsulating data members and methods.",
+      "example": "class Solution { public: ... };",
+      "variations": [
+        { "code": "class Name {\npublic:\n    Name() {}\n};", "label": "Class with public constructor", "selectToken": "Name" },
+        { "code": "struct Node {\n    int val;\n    Node* next;\n    Node(int v) : val(v), next(nullptr) {}\n};", "label": "Struct with constructor", "selectToken": "Node" }
+      ]
+    },
+    {
+      "id": "cpp-constructor",
+      "trigger": "constructor",
+      "aliases": ["ctor", "initlist"],
+      "category": "cpp_structures",
+      "title": "constructor",
+      "description": "Member initializer list constructor syntax.",
+      "example": "MyClass(int x, int y) : x_(x), y_(y) {}",
+      "variations": [
+        { "code": "ClassName(int x) : member(x) {}", "label": "Initializer-list constructor", "selectToken": "ClassName" },
+        { "code": "ClassName() = default;", "label": "Defaulted constructor", "selectToken": "ClassName" }
+      ]
+    },
+    {
+      "id": "cpp-recursion",
+      "trigger": "recursion",
+      "aliases": ["rec", "backtrack"],
+      "category": "cpp_structures",
+      "title": "recursion",
+      "description": "Recursive / backtracking function skeleton with base case.",
+      "example": "void backtrack(int idx, vector<int>& path) { ... }",
+      "variations": [
+        { "code": "void solve(int idx) {\n    if (idx == n) {\n        return;\n    }\n    solve(idx + 1);\n}", "label": "Basic recursive template", "selectToken": "n" },
+        { "code": "void backtrack(int start, vector<int>& path, vector<vector<int>>& res) {\n    res.push_back(path);\n    for (int i = start; i < n; i++) {\n        path.push_back(nums[i]);\n        backtrack(i + 1, path, res);\n        path.pop_back();\n    }\n}", "label": "Backtracking subsets template", "selectToken": "n" }
+      ]
+    },
+    {
+      "id": "cpp-pointer",
+      "trigger": "pointer",
+      "aliases": ["ptr", "nullptr"],
+      "category": "cpp_structures",
+      "title": "pointers",
+      "description": "Raw pointer declarations and null checks for nodes and trees.",
+      "example": "ListNode* curr = head;",
+      "variations": [
+        { "code": "int* ptr = nullptr;", "label": "Null-initialized pointer", "selectToken": "ptr" },
+        { "code": "ListNode* curr = head;", "label": "Linked list pointer", "selectToken": "curr" },
+        { "code": "TreeNode* node = root;", "label": "Tree node pointer", "selectToken": "node" }
+      ]
+    },
+    {
+      "id": "cpp-reference",
+      "trigger": "reference",
+      "aliases": ["ref", "constref"],
+      "category": "cpp_structures",
+      "title": "references",
+      "description": "Pass-by-reference and const-reference parameters to avoid copies.",
+      "example": "void dfs(const vector<vector<int>>& graph)",
+      "variations": [
+        { "code": "const vector<int>& nums", "label": "Const reference parameter", "selectToken": "nums" },
+        { "code": "vector<int>& nums", "label": "Mutable reference parameter", "selectToken": "nums" },
+        { "code": "int& ref = x;", "label": "Local alias reference", "selectToken": "ref" }
+      ]
+    },
+    {
+      "id": "cpp-iterator",
+      "trigger": "iterator",
+      "aliases": ["iter", "it"],
+      "category": "cpp_structures",
+      "title": "iterators",
+      "description": "Container traversal and erase idioms using STL iterators.",
+      "example": "for (auto it = st.begin(); it != st.end(); ++it)",
+      "variations": [
+        { "code": "for (auto it = c.begin(); it != c.end(); ++it) {\n    \n}", "label": "Forward iterator loop", "selectToken": "c" },
+        { "code": "for (auto it = c.rbegin(); it != c.rend(); ++it) {\n    \n}", "label": "Reverse iterator loop", "selectToken": "c" },
+        { "code": "auto it = mp.find(key);\nif (it != mp.end()) {\n    \n}", "label": "Safe map iterator lookup", "selectToken": "key" }
+      ]
+    },
+    {
+      "id": "dsa-two-pointers",
+      "trigger": "twopointers",
+      "aliases": ["2ptr", "2p", "twoptr"],
+      "category": "dsa_operations",
+      "title": "Two Pointers",
+      "description": "Converging left/right pointers for sorted arrays, palindromes, and water trapping.",
+      "example": "int l = 0, r = n - 1; while (l < r) { ... }",
+      "variations": [
+        { "code": "int l = 0, r = (int)nums.size() - 1;\nwhile (l < r) {\n    int sum = nums[l] + nums[r];\n    if (sum == target) {\n        return {l, r};\n    } else if (sum < target) {\n        l++;\n    } else {\n        r--;\n    }\n}", "label": "Converging two pointers", "selectToken": "nums" },
+        { "code": "int slow = 0;\nfor (int fast = 0; fast < (int)nums.size(); fast++) {\n    if (nums[fast] != val) {\n        nums[slow++] = nums[fast];\n    }\n}", "label": "Fast-slow in-place partition", "selectToken": "nums" }
+      ]
+    },
+    {
+      "id": "dsa-sliding-window",
+      "trigger": "slidingwindow",
+      "aliases": ["sw", "window", "slide"],
+      "category": "dsa_operations",
+      "title": "Sliding Window",
+      "description": "Variable and fixed-size subarray/substring window template.",
+      "example": "for (int r = 0; r < n; r++) { ... while (invalid) { l++; } }",
+      "variations": [
+        { "code": "int l = 0, ans = 0;\nfor (int r = 0; r < (int)nums.size(); r++) {\n    // add nums[r] to window\n    while (/* invalid window */ false) {\n        // remove nums[l] from window\n        l++;\n    }\n    ans = max(ans, r - l + 1);\n}", "label": "Variable-size sliding window", "selectToken": "nums" },
+        { "code": "long long windowSum = 0, best = 0;\nfor (int i = 0; i < (int)nums.size(); i++) {\n    windowSum += nums[i];\n    if (i >= k) windowSum -= nums[i - k];\n    if (i >= k - 1) best = max(best, windowSum);\n}", "label": "Fixed-size window of length k", "selectToken": "k" }
+      ]
+    },
+    {
+      "id": "dsa-binary-search",
+      "trigger": "binarysearch",
+      "aliases": ["bs", "bsearch"],
+      "category": "dsa_operations",
+      "title": "Binary Search",
+      "description": "Overflow-safe binary search templates for exact match and boundary finding.",
+      "example": "int mid = l + (r - l) / 2;",
+      "variations": [
+        { "code": "int l = 0, r = (int)nums.size() - 1;\nwhile (l <= r) {\n    int mid = l + (r - l) / 2;\n    if (nums[mid] == target) return mid;\n    if (nums[mid] < target) l = mid + 1;\n    else r = mid - 1;\n}\nreturn -1;", "label": "Classic exact-match binary search", "selectToken": "nums" },
+        { "code": "int l = 0, r = (int)nums.size();\nwhile (l < r) {\n    int mid = l + (r - l) / 2;\n    if (nums[mid] >= target) r = mid;\n    else l = mid + 1;\n}\nreturn l;", "label": "Lower bound (first true) binary search", "selectToken": "nums" }
+      ]
+    },
+    {
+      "id": "dsa-bfs",
+      "trigger": "bfs",
+      "aliases": ["breadth", "levelorder"],
+      "category": "dsa_operations",
+      "title": "Breadth-First Search (BFS)",
+      "description": "Shortest-path unweighted graph and 4-directional grid BFS templates.",
+      "example": "queue<int> q; q.push(src); vis[src] = true;",
+      "variations": [
+        { "code": "queue<int> q;\nvector<bool> vis(n, false);\nq.push(src);\nvis[src] = true;\nwhile (!q.empty()) {\n    int u = q.front();\n    q.pop();\n    for (int v : adj[u]) {\n        if (!vis[v]) {\n            vis[v] = true;\n            q.push(v);\n        }\n    }\n}", "label": "Graph BFS with visited array", "selectToken": "src" },
+        { "code": "const int dirs[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};\nqueue<pair<int,int>> q;\nq.push({sr, sc});\nvis[sr][sc] = true;\nwhile (!q.empty()) {\n    auto [r, c] = q.front();\n    q.pop();\n    for (auto& d : dirs) {\n        int nr = r + d[0], nc = c + d[1];\n        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && !vis[nr][nc]) {\n            vis[nr][nc] = true;\n            q.push({nr, nc});\n        }\n    }\n}", "label": "2D Grid 4-directional BFS", "selectToken": "sr" }
+      ]
+    },
+    {
+      "id": "dsa-dfs",
+      "trigger": "dfs",
+      "aliases": ["depth", "dfstraversal"],
+      "category": "dsa_operations",
+      "title": "Depth-First Search (DFS)",
+      "description": "Recursive and iterative graph/grid DFS templates.",
+      "example": "void dfs(int u, vector<vector<int>>& adj, vector<bool>& vis)",
+      "variations": [
+        { "code": "auto dfs = [&](auto&& self, int u) -> void {\n    vis[u] = true;\n    for (int v : adj[u]) {\n        if (!vis[v]) {\n            self(self, v);\n        }\n    }\n};", "label": "Recursive graph DFS lambda", "selectToken": "dfs" },
+        { "code": "void dfs(int r, int c, vector<vector<int>>& grid) {\n    if (r < 0 || r >= (int)grid.size() || c < 0 || c >= (int)grid[0].size() || grid[r][c] == 0) return;\n    grid[r][c] = 0;\n    dfs(r + 1, c, grid);\n    dfs(r - 1, c, grid);\n    dfs(r, c + 1, grid);\n    dfs(r, c - 1, grid);\n}", "label": "2D Grid DFS flood fill", "selectToken": "grid" }
+      ]
+    },
+    {
+      "id": "dsa-linked-list",
+      "trigger": "linkedlist",
+      "aliases": ["ll", "listnode", "lltraversal"],
+      "category": "dsa_operations",
+      "title": "Linked List Traversal",
+      "description": "Standard traversal, dummy head, and Floyd's fast/slow pointer patterns.",
+      "example": "ListNode* curr = head; while (curr) { curr = curr->next; }",
+      "variations": [
+        { "code": "ListNode* curr = head;\nwhile (curr != nullptr) {\n    curr = curr->next;\n}", "label": "Basic linked list traversal", "selectToken": "head" },
+        { "code": "ListNode dummy(0, head);\nListNode* prev = &dummy;\nListNode* curr = head;", "label": "Dummy head setup", "selectToken": "head" },
+        { "code": "ListNode* slow = head;\nListNode* fast = head;\nwhile (fast && fast->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n}", "label": "Fast & slow middle/cycle finder", "selectToken": "head" },
+        { "code": "ListNode* prev = nullptr;\nListNode* curr = head;\nwhile (curr) {\n    ListNode* nxt = curr->next;\n    curr->next = prev;\n    prev = curr;\n    curr = nxt;\n}\nreturn prev;", "label": "Reverse linked list iteratively", "selectToken": "head" }
+      ]
+    },
+    {
+      "id": "dsa-tree-traversal",
+      "trigger": "treetraversal",
+      "aliases": ["tree", "inorder", "preorder", "postorder", "levelorder"],
+      "category": "dsa_operations",
+      "title": "Tree Traversal",
+      "description": "Binary tree recursive DFS (inorder/preorder/postorder) and level-order BFS.",
+      "example": "void inorder(TreeNode* root) { if (!root) return; ... }",
+      "variations": [
+        { "code": "void inorder(TreeNode* root) {\n    if (!root) return;\n    inorder(root->left);\n    // process root->val\n    inorder(root->right);\n}", "label": "Inorder DFS traversal", "selectToken": "root" },
+        { "code": "vector<vector<int>> res;\nif (!root) return res;\nqueue<TreeNode*> q;\nq.push(root);\nwhile (!q.empty()) {\n    int sz = q.size();\n    vector<int> level;\n    while (sz--) {\n        TreeNode* node = q.front();\n        q.pop();\n        level.push_back(node->val);\n        if (node->left) q.push(node->left);\n        if (node->right) q.push(node->right);\n    }\n    res.push_back(level);\n}", "label": "Level-order BFS traversal", "selectToken": "root" }
+      ]
+    },
+    {
+      "id": "dsa-graph-adj",
+      "trigger": "graph",
+      "aliases": ["adj", "adjlist", "edges"],
+      "category": "dsa_operations",
+      "title": "Graph Adjacency List",
+      "description": "Unweighted and weighted graph adjacency list representations.",
+      "example": "vector<vector<int>> adj(n); for (auto& e : edges) { adj[e[0]].push_back(e[1]); }",
+      "variations": [
+        { "code": "vector<vector<int>> adj(n);\nfor (const auto& e : edges) {\n    adj[e[0]].push_back(e[1]);\n    adj[e[1]].push_back(e[0]);\n}", "label": "Undirected unweighted adjacency list", "selectToken": "n" },
+        { "code": "vector<vector<int>> adj(n);\nfor (const auto& e : edges) {\n    adj[e[0]].push_back(e[1]);\n}", "label": "Directed unweighted adjacency list", "selectToken": "n" },
+        { "code": "vector<vector<pair<int,int>>> adj(n);\nfor (const auto& e : edges) {\n    adj[e[0]].push_back({e[1], e[2]});\n}", "label": "Weighted adjacency list {to, weight}", "selectToken": "n" }
+      ]
+    },
+    {
+      "id": "dsa-prefix-sum",
+      "trigger": "prefixsum",
+      "aliases": ["psum", "pref"],
+      "category": "dsa_operations",
+      "title": "Prefix Sums",
+      "description": "1D and 2D prefix sum arrays for O(1) range sum queries.",
+      "example": "vector<long long> pref(n + 1, 0); pref[i + 1] = pref[i] + nums[i];",
+      "variations": [
+        { "code": "int n = nums.size();\nvector<long long> pref(n + 1, 0);\nfor (int i = 0; i < n; i++) {\n    pref[i + 1] = pref[i] + nums[i];\n}\n// range [l, r]: pref[r + 1] - pref[l]", "label": "1D prefix sum array", "selectToken": "nums" },
+        { "code": "vector<vector<long long>> pref(m + 1, vector<long long>(n + 1, 0));\nfor (int i = 1; i <= m; i++) {\n    for (int j = 1; j <= n; j++) {\n        pref[i][j] = grid[i-1][j-1] + pref[i-1][j] + pref[i][j-1] - pref[i-1][j-1];\n    }\n}", "label": "2D prefix sum matrix", "selectToken": "grid" }
+      ]
+    },
+    {
+      "id": "dsa-frequency",
+      "trigger": "frequency",
+      "aliases": ["freq", "countmap", "counter"],
+      "category": "dsa_operations",
+      "title": "Frequency Counting",
+      "description": "Fast character or element frequency counting using array or hash map.",
+      "example": "unordered_map<int, int> freq; for (int x : nums) freq[x]++;",
+      "variations": [
+        { "code": "unordered_map<int, int> freq;\nfor (int x : nums) {\n    freq[x]++;\n}", "label": "Hash map frequency counter", "selectToken": "nums" },
+        { "code": "int freq[26] = {0};\nfor (char ch : s) {\n    freq[ch - 'a']++;\n}", "label": "Lowercase alphabet frequency array", "selectToken": "s" }
+      ]
+    },
+    {
+      "id": "dsa-comparator",
+      "trigger": "comparator",
+      "aliases": ["cmp", "customsort"],
+      "category": "dsa_operations",
+      "title": "Custom Comparators",
+      "description": "Custom sorting and heap ordering comparators in C++.",
+      "example": "sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a[1] < b[1]; });",
+      "variations": [
+        { "code": "sort(v.begin(), v.end(), [](const auto& a, const auto& b) {\n    if (a.first != b.first) return a.first < b.first;\n    return a.second > b.second;\n});", "label": "Sort pairs by custom tie-breaker", "selectToken": "v" },
+        { "code": "struct Cmp {\n    bool operator()(const pair<int,int>& a, const pair<int,int>& b) const {\n        return a.first > b.first;\n    }\n};\npriority_queue<pair<int,int>, vector<pair<int,int>>, Cmp> pq;", "label": "Custom priority_queue comparator struct", "selectToken": "Cmp" }
+      ]
+    },
+    {
+      "id": "dsa-dp",
+      "trigger": "dp",
+      "aliases": ["memo", "dptable"],
+      "category": "dsa_operations",
+      "title": "Dynamic Programming Arrays",
+      "description": "1D and 2D DP / memoization table initializations.",
+      "example": "vector<int> dp(n + 1, -1);",
+      "variations": [
+        { "code": "vector<int> dp(n + 1, 0);", "label": "1D bottom-up DP array", "selectToken": "n" },
+        { "code": "vector<int> dp(n + 1, -1);", "label": "1D memoization table initialized to -1", "selectToken": "n" },
+        { "code": "vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));", "label": "2D bottom-up DP table", "selectToken": "n" },
+        { "code": "vector<vector<int>> memo(n + 1, vector<int>(m + 1, -1));", "label": "2D memoization table initialized to -1", "selectToken": "n" }
+      ]
+    }
+  ]
+}

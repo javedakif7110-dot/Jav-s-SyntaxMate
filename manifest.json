@@ -1,0 +1,89 @@
+{
+  "manifest_version": 3,
+  "name": "Jav's SyntaxMate",
+  "version": "1.0.0",
+  "description": "Lightweight offline C++ syntax autocomplete for competitive programmers on LeetCode, HackerRank, GeeksforGeeks, and Codeforces.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Jav's SyntaxMate — C++ Syntax Autocomplete",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*",
+        "https://www.hackerrank.com/*",
+        "https://hackerrank.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://practice.geeksforgeeks.org/*",
+        "https://codeforces.com/*"
+      ],
+      "js": [
+        "adapters/page-bridge.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*",
+        "https://www.hackerrank.com/*",
+        "https://hackerrank.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://practice.geeksforgeeks.org/*",
+        "https://codeforces.com/*"
+      ],
+      "css": [
+        "styles/autocomplete.css"
+      ],
+      "js": [
+        "core/matcher.js",
+        "core/syntax-engine.js",
+        "core/insertion-engine.js",
+        "adapters/base-adapter.js",
+        "adapters/leetcode.js",
+        "adapters/hackerrank.js",
+        "adapters/geeksforgeeks.js",
+        "adapters/codeforces.js",
+        "content/popup-ui.js",
+        "content/autocomplete.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "database/cpp-syntax.json"
+      ],
+      "matches": [
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*",
+        "https://www.hackerrank.com/*",
+        "https://hackerrank.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://practice.geeksforgeeks.org/*",
+        "https://codeforces.com/*"
+      ]
+    }
+  ]
+}

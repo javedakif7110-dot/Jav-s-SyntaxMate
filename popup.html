@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jav's SyntaxMate Dashboard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Jav's SyntaxMate Logo" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">Jav's SyntaxMate</h1>
+          <p class="brand-sub">Offline C++ STL &amp; DSA Autocomplete</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable Jav's SyntaxMate">
+        <input type="checkbox" id="globalToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview" role="tab">Overview</button>
+      <button class="tab" data-tab="library" role="tab">Syntax Library</button>
+      <button class="tab" data-tab="settings" role="tab">Settings</button>
+      <button class="tab" data-tab="about" role="tab">About</button>
+    </nav>
+
+    <main class="content">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="panel active">
+        <div class="card status-card">
+          <div class="card-head">
+            <span class="card-label">Active Tab Status</span>
+            <span id="statusBadge" class="badge badge-neutral">Checking...</span>
+          </div>
+          <p id="statusMessage" class="status-msg">Inspecting current browser tab...</p>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-key">Language</span>
+              <span id="selectedLang" class="meta-val">C++ (STL)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-key">Templates</span>
+              <span id="templateCount" class="meta-val">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-label">Supported Platforms</span>
+          </div>
+          <div class="platform-grid">
+            <div class="platform-pill" data-platform="leetcode">
+              <span class="dot dot-ok"></span> LeetCode
+            </div>
+            <div class="platform-pill" data-platform="hackerrank">
+              <span class="dot dot-ok"></span> HackerRank
+            </div>
+            <div class="platform-pill" data-platform="geeksforgeeks">
+              <span class="dot dot-ok"></span> GeeksforGeeks
+            </div>
+            <div class="platform-pill" data-platform="codeforces">
+              <span class="dot dot-ok"></span> Codeforces
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-label">Keyboard Shortcuts</span>
+          </div>
+          <div class="shortcut-list">
+            <div class="shortcut-row">
+              <span>Navigate suggestions</span>
+              <span><kbd>↑</kbd> <kbd>↓</kbd></span>
+            </div>
+            <div class="shortcut-row">
+              <span>Insert selected snippet</span>
+              <span id="acceptKeyHint"><kbd>Enter</kbd> / <kbd>Tab</kbd></span>
+            </div>
+            <div class="shortcut-row">
+              <span>Dismiss popup</span>
+              <span><kbd>Esc</kbd></span>
+            </div>
+            <div class="shortcut-row">
+              <span>Quick test triggers</span>
+              <span class="mono-hint">vec, stack, queue, map, set, bfs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY TAB -->
+      <section id="tab-library" class="panel">
+        <div class="search-bar">
+          <input
+            type="search"
+            id="librarySearch"
+            placeholder="Search C++ syntax (e.g. vec, unordered_map, bfs, sort)..."
+            autocomplete="off"
+          />
+          <select id="libraryCategory">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div id="libraryStats" class="library-stats"></div>
+        <div id="libraryResults" class="library-results"></div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tab-settings" class="panel">
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Enable Autocomplete</div>
+              <div class="setting-desc">Show live C++ suggestions while typing</div>
+            </div>
+            <label class="switch small">
+              <input type="checkbox" id="settingEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Popup Sounds</div>
+              <div class="setting-desc">Subtle click sound when popup appears (default OFF)</div>
+            </div>
+            <label class="switch small">
+              <input type="checkbox" id="settingSound" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Popup Position</div>
+              <div class="setting-desc">Anchor relative to cursor or editor corner</div>
+            </div>
+            <select id="settingPosition" class="select-input">
+              <option value="cursor">Near Cursor</option>
+              <option value="top-right">Editor Top-Right</option>
+              <option value="bottom-right">Editor Bottom-Right</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Accept Shortcut</div>
+              <div class="setting-desc">Key used to insert highlighted syntax</div>
+            </div>
+            <select id="settingAcceptKey" class="select-input">
+              <option value="both">Enter or Tab</option>
+              <option value="enter">Enter only</option>
+              <option value="tab">Tab only</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Minimum Trigger Length</div>
+              <div class="setting-desc">Characters typed before showing popup</div>
+            </div>
+            <select id="settingMinLen" class="select-input">
+              <option value="2">2 characters</option>
+              <option value="3">3 characters</option>
+              <option value="1">1 character</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-label">Enabled Categories</span>
+          </div>
+          <div id="categoryToggles" class="category-toggles"></div>
+        </div>
+
+        <div class="actions-row">
+          <span id="saveToast" class="save-toast">Preferences saved</span>
+          <button id="resetSettingsBtn" class="btn-secondary">Reset Defaults</button>
+        </div>
+      </section>
+
+      <!-- ABOUT TAB -->
+      <section id="tab-about" class="panel">
+        <div class="card">
+          <h2 class="about-heading">About Jav's SyntaxMate v1.0.0</h2>
+          <p class="about-text">
+            Jav's SyntaxMate is a lightweight, 100% offline Chrome Extension built for competitive programmers and students solving problems in C++.
+          </p>
+          <ul class="about-list">
+            <li>Zero external API calls or AI model overhead.</li>
+            <li>Event-driven detection with minimal CPU and memory footprint.</li>
+            <li>Direct insertion into Monaco, CodeMirror, Ace, and textarea editors.</li>
+            <li>Smart comment and string literal detection to avoid noisy popups.</li>
+            <li>Modular engine designed for future Java, Python, and custom snippets.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="core/matcher.js"></script>
+  <script src="core/syntax-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
